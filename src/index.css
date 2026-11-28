@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f4f8ff;
+  background: #071526;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 76px 24px 88px;
+  background:
+    radial-gradient(ellipse at 13% 12%, rgba(37, 112, 174, 0.3), transparent 35%),
+    radial-gradient(ellipse at 88% 82%, rgba(55, 83, 162, 0.24), transparent 34%),
+    linear-gradient(135deg, #071526 0%, #0b2340 48%, #101d40 100%);
+}
+
+.app-shell::before,
+.app-shell::after {
+  position: absolute;
+  z-index: -1;
+  width: 330px;
+  height: 330px;
+  border: 1px solid rgba(203, 226, 255, 0.08);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.app-shell::before {
+  top: -210px;
+  right: 12%;
+  box-shadow: 0 0 0 42px rgba(203, 226, 255, 0.025), 0 0 0 85px rgba(203, 226, 255, 0.018);
+}
+
+.app-shell::after {
+  bottom: -230px;
+  left: 8%;
+  width: 390px;
+  height: 390px;
+  box-shadow: 0 0 0 48px rgba(203, 226, 255, 0.02);
+}
+
+.weather-app {
+  width: min(100%, 920px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.app-header {
+  margin: 0 auto;
+}
+
+.app-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #a9c2dc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.app-header h1 {
+  margin: 18px 0 0;
+  color: #f7faff;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+}
+
+.app-header h1 span {
+  color: #8bd9ff;
+}
+
+.app-subtitle {
+  margin: 13px 0 0;
+  color: #a8bad2;
+  font-size: 1rem;
+}
+
+.app-footer {
+  margin-top: 27px;
+  color: rgba(169, 194, 220, 0.66);
+  font-size: 0.76rem;
+  letter-spacing: 0.035em;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 48px 16px 56px;
+  }
+
+  .app-subtitle {
+    font-size: 0.9rem;
+  }
+}
