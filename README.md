@@ -72,4 +72,14 @@ mini-project-react/
 
 ## Screenshots
 
-<!-- Add screenshot here -->
+![Weather App home screen](./docs/screenshots/weather-app.png)
+
+*Home Screen — app introduction and city search.*
+
+![Current weather and details](./docs/screenshots/show-weather.png)
+
+*Current Weather — conditions, temperature, and local weather details.*
+
+![Five-day forecast](./docs/screenshots/5-day%20forecast.png)
+
+*5-Day Forecast — daily conditions and high/low temperatures.*
