@@ -4,6 +4,7 @@ import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import './Infobox.css';
 import AcUnitIcon from '@mui/icons-material/AcUnit';
+import CloudIcon from '@mui/icons-material/Cloud';
 import ThunderstormIcon from '@mui/icons-material/Thunderstorm';
 import SunnyIcon from '@mui/icons-material/Sunny';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
@@ -25,8 +26,14 @@ const WEATHER_IMAGES = {
     foggy: 'https://images.unsplash.com/photo-1732130318657-c8740c0f5215?auto=format&fit=crop&w=1800&q=85',
 };
 
-export default function InfoBox({ info }) {
-    const conditionText = `${info.condition || info.weather || ''}`.toLowerCase();
+const displayTemperature = (value, unit) => {
+    if (!Number.isFinite(value)) return value;
+    const converted = unit === 'F' ? value * 9 / 5 + 32 : value;
+    return new Intl.NumberFormat('en', { maximumFractionDigits: 1 }).format(converted);
+};
+
+export default function InfoBox({ info, loading = false, unit = 'C', theme, onUnitChange }) {
+    const conditionText = `${info.condition || ''}`.toLowerCase();
     const isStormy = conditionText.includes('thunder') || conditionText.includes('squall') || conditionText.includes('tornado');
     const isSnowy = conditionText.includes('snow') || conditionText.includes('sleet');
     const isRainy = conditionText.includes('rain') || conditionText.includes('drizzle');
@@ -57,19 +64,26 @@ export default function InfoBox({ info }) {
     ].filter((item) => item.value != null && item.value !== '');
 
     const additionalCards = [
-        { label: 'Temperature min', value: info.tempMin != null ? `${info.tempMin}°C` : null, icon: <AcUnitIcon /> },
-        { label: 'Temperature max', value: info.tempMax != null ? `${info.tempMax}°C` : null, icon: <SunnyIcon /> },
+        { label: 'Temperature min', value: info.tempMin != null ? `${displayTemperature(info.tempMin, unit)}°${unit}` : null, icon: <AcUnitIcon /> },
+        { label: 'Temperature max', value: info.tempMax != null ? `${displayTemperature(info.tempMax, unit)}°${unit}` : null, icon: <SunnyIcon /> },
     ].filter((item) => item.value != null && item.value !== '');
 
-    const conditionIcon = info.humidity > 80
-        ? <ThunderstormIcon />
-        : info.temp > 15
-            ? <SunnyIcon />
-            : <AcUnitIcon />;
+    const conditionIcons = {
+        thunderstorm: <ThunderstormIcon />,
+        rain: <WaterDropIcon />,
+        drizzle: <WaterDropIcon />,
+        snow: <AcUnitIcon />,
+        clear: <SunnyIcon />,
+        clouds: <CloudIcon />,
+        mist: <CloudIcon />,
+        haze: <CloudIcon />,
+        fog: <CloudIcon />,
+    };
+    const conditionIcon = conditionIcons[conditionText] || <CloudIcon />;
 
     return (
-        <section className="InfoBox" aria-label="Current weather dashboard">
-            <Card className="weather-card" elevation={0}>
+        <section className="InfoBox" aria-label="Current weather dashboard" aria-busy={loading} data-theme={theme}>
+            <Card className="weather-card" elevation={0} aria-busy={loading} data-theme={theme}>
                 <section className="current-weather" aria-labelledby="current-weather-title">
                     <CardMedia
                         component="img"
@@ -80,7 +94,22 @@ export default function InfoBox({ info }) {
                     <div className="weather-image-overlay" />
                     <div className="weather-topline">
                         <span className="weather-live"><span className="status-dot" /> CURRENT WEATHER</span>
-                        <span className="weather-condition-icon" aria-label="Weather icon">{conditionIcon}</span>
+                        <div className="weather-top-actions">
+                            <div className="unit-toggle" role="group" aria-label="Temperature unit">
+                                {['C', 'F'].map((option) => (
+                                    <button
+                                        aria-pressed={unit === option}
+                                        className={unit === option ? 'unit-option active' : 'unit-option'}
+                                        key={option}
+                                        onClick={() => onUnitChange?.(option)}
+                                        type="button"
+                                    >
+                                        °{option}
+                                    </button>
+                                ))}
+                            </div>
+                            <span className="weather-condition-icon" aria-hidden="true">{conditionIcon}</span>
+                        </div>
                     </div>
                     <div className="weather-summary">
                         <Typography component="p" className="weather-location-label">WEATHER IN</Typography>
@@ -92,10 +121,10 @@ export default function InfoBox({ info }) {
                             <span>Weather description</span>{info.weather}
                         </Typography>
                         <div className="weather-temperature">
-                            <span>{info.temp}</span><sup>&deg;C</sup>
+                            <span>{displayTemperature(info.temp, unit)}</span><sup>&deg;{unit}</sup>
                         </div>
                         {info.feelsLike != null && (
-                            <p className="feels-like-summary">Feels like <strong>{info.feelsLike}&deg;C</strong></p>
+                            <p className="feels-like-summary">Feels like <strong>{displayTemperature(info.feelsLike, unit)}&deg;{unit}</strong></p>
                         )}
                     </div>
                 </section>

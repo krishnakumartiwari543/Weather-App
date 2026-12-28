@@ -1,0 +1,117 @@
+.forecast-section {
+  width: min(100%, 980px);
+  margin: 18px auto 0;
+  padding: 21px 24px 24px;
+  border: 1px solid rgba(222, 237, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(13, 32, 57, 0.76);
+  box-shadow: 0 18px 48px rgba(0, 6, 18, 0.18);
+  text-align: left;
+}
+
+.forecast-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.forecast-heading h2 {
+  margin: 0;
+  color: #eff6ff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+}
+
+.forecast-heading > span {
+  color: #9db1cb;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.forecast-day {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 8px;
+  border: 1px solid rgba(211, 230, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(226, 240, 255, 0.055);
+  text-align: center;
+}
+
+.forecast-weekday {
+  color: #dceaff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.forecast-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #91d6ff;
+}
+
+.forecast-icon .MuiSvgIcon-root {
+  font-size: 24px;
+}
+
+.forecast-condition {
+  overflow: hidden;
+  width: 100%;
+  color: #aebfd4;
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.forecast-temperatures {
+  color: #f4f8ff;
+  font-size: 0.85rem;
+}
+
+.forecast-temperatures span {
+  margin-left: 4px;
+  color: #9db1cb;
+  font-weight: 500;
+}
+
+.forecast-error,
+.forecast-loading {
+  margin: 4px 0 0;
+  color: #b8c8dc;
+  font-size: 0.85rem;
+}
+
+.forecast-error {
+  color: #ffb7c0;
+}
+
+@media (max-width: 600px) {
+  .forecast-section {
+    padding: 18px 15px;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .forecast-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

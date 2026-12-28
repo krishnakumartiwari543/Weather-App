@@ -1,13 +1,7 @@
-// import SearchBox from "./assets/SearchBox";
-// import InfoBox from "./assets/Infobox";
-import Weatherapp from "./assets/Weatherapp";
+import WeatherApp from "./components/Weatherapp.jsx";
 
 function App() {
-  return (
-    <div className="app-shell">
-      <Weatherapp />
-    </div>
-  );
+  return <WeatherApp />;
 }
 
 export default App;

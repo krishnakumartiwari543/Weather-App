@@ -1,16 +1,75 @@
 # Weather App
 
-React weather dashboard backed by a small Node.js API proxy. The OpenWeather API key stays on the server and is not included in browser JavaScript.
+A responsive weather dashboard with a secure Node.js proxy for OpenWeather data. The interface adapts its background theme to the current weather and local day or night conditions.
 
-## Run locally
+## Features
 
-1. Copy `.env.example` to `.env.local`.
-2. Put your OpenWeather key in `.env.local` as `OPENWEATHER_API_KEY=...`.
-3. Install dependencies with `npm install`.
-4. Start the app with `npm run dev` and open the URL printed in the terminal.
+- Current weather conditions and a five-day forecast
+- Celsius and Fahrenheit display with a saved unit preference
+- Recent city searches and browser geolocation
+- Debounced city autocomplete with state and country suggestions
+- Dynamic weather and day/night themes
+- Server-side OpenWeather proxy with in-memory caching and per-IP rate limiting
+- Responsive dark glass interface built with Material UI
 
-The `.env.local` file is ignored by Git. Do not put a real key in `.env.example`.
+## Tech stack
 
-## Production
+- React 19
+- Vite
+- Material UI
+- Node.js built-in HTTP server
+- OpenWeather Current Weather, 5 Day / 3 Hour Forecast, and Geocoding APIs
 
-Run `npm run build`, then start the Node server in production mode. In PowerShell, run `$env:NODE_ENV = "production"` followed by `npm start`. Set `OPENWEATHER_API_KEY` in the hosting provider's server environment. The server listens on `PORT` when provided, or port 5173 by default.
+## Local setup
+
+1. Install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+2. Create a local environment file from the example:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+   In PowerShell, use `Copy-Item .env.example .env` instead. Add your OpenWeather API key to `.env`:
+
+   ```dotenv
+   OPENWEATHER_API_KEY=your_openweathermap_api_key
+   ```
+
+3. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+   Open the local URL printed in the terminal. The API key is read by the Node server and is never sent to browser code.
+
+4. Create a production build:
+
+   ```sh
+   npm run build
+   ```
+
+   To serve the built app, set `NODE_ENV=production` and run `npm start`. The server listens on port `5173` by default; set `PORT` to use another port.
+
+## Project structure
+
+```text
+mini-project-react/
+├── src/
+│   ├── components/   # Weather dashboard, search, forecast, and styles
+│   ├── services/     # Browser-side helpers for the server API
+│   ├── App.jsx
+│   └── main.jsx
+├── server.js         # API proxy, cache, rate limiter, and static server
+├── index.html
+└── package.json
+```
+
+## Screenshots
+
+<!-- Add screenshot here -->

@@ -32,6 +32,12 @@ input {
 }
 
 .app-shell {
+  --theme-glow-one: rgba(37, 112, 174, 0.3);
+  --theme-glow-two: rgba(55, 83, 162, 0.24);
+  --theme-base-one: #071526;
+  --theme-base-two: #0b2340;
+  --theme-base-three: #101d40;
+  --weather-accent: #8bd9ff;
   position: relative;
   isolation: isolate;
   min-height: 100vh;
@@ -39,9 +45,73 @@ input {
   overflow-y: visible;
   padding: 76px 24px 88px;
   background:
-    radial-gradient(ellipse at 13% 12%, rgba(37, 112, 174, 0.3), transparent 35%),
-    radial-gradient(ellipse at 88% 82%, rgba(55, 83, 162, 0.24), transparent 34%),
-    linear-gradient(135deg, #071526 0%, #0b2340 48%, #101d40 100%);
+    radial-gradient(ellipse at 13% 12%, var(--theme-glow-one), transparent 35%),
+    radial-gradient(ellipse at 88% 82%, var(--theme-glow-two), transparent 34%),
+    linear-gradient(135deg, var(--theme-base-one) 0%, var(--theme-base-two) 48%, var(--theme-base-three) 100%);
+  transition: background 0.5s ease;
+}
+
+.app-shell[data-theme="clear-day"] {
+  --theme-glow-one: rgba(36, 140, 202, 0.34);
+  --theme-glow-two: rgba(73, 114, 205, 0.25);
+  --theme-base-one: #081a2d;
+  --theme-base-two: #0c2b49;
+  --theme-base-three: #172b50;
+  --weather-accent: #a4e4ff;
+}
+
+.app-shell[data-theme="clear-night"] {
+  --theme-glow-one: rgba(72, 79, 175, 0.3);
+  --theme-glow-two: rgba(36, 85, 145, 0.22);
+  --theme-base-one: #080f25;
+  --theme-base-two: #111b3b;
+  --theme-base-three: #191d43;
+  --weather-accent: #c0c5ff;
+}
+
+.app-shell[data-theme^="clouds-"] {
+  --theme-glow-one: rgba(72, 127, 164, 0.27);
+  --theme-glow-two: rgba(75, 103, 155, 0.22);
+  --theme-base-one: #0b192a;
+  --theme-base-two: #14293d;
+  --theme-base-three: #202c48;
+  --weather-accent: #c1ddf1;
+}
+
+.app-shell[data-theme^="rain-"] {
+  --theme-glow-one: rgba(49, 118, 163, 0.27);
+  --theme-glow-two: rgba(63, 86, 145, 0.22);
+  --theme-base-one: #081725;
+  --theme-base-two: #10283a;
+  --theme-base-three: #182843;
+  --weather-accent: #8fd7f4;
+}
+
+.app-shell[data-theme^="snow-"] {
+  --theme-glow-one: rgba(87, 160, 198, 0.3);
+  --theme-glow-two: rgba(106, 133, 190, 0.23);
+  --theme-base-one: #0a1a2a;
+  --theme-base-two: #15304a;
+  --theme-base-three: #202d4b;
+  --weather-accent: #c7edff;
+}
+
+.app-shell[data-theme^="thunderstorm-"] {
+  --theme-glow-one: rgba(104, 79, 166, 0.3);
+  --theme-glow-two: rgba(53, 77, 145, 0.22);
+  --theme-base-one: #0a1023;
+  --theme-base-two: #171b38;
+  --theme-base-three: #20213f;
+  --weather-accent: #c5baff;
+}
+
+.app-shell[data-theme^="mist-"] {
+  --theme-glow-one: rgba(96, 142, 166, 0.25);
+  --theme-glow-two: rgba(94, 114, 151, 0.2);
+  --theme-base-one: #101a27;
+  --theme-base-two: #1b2b3b;
+  --theme-base-three: #252d43;
+  --weather-accent: #b8ddeb;
 }
 
 .app-shell::before,
