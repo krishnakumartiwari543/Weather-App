@@ -2,6 +2,8 @@
 
 A responsive weather dashboard with a secure Node.js proxy for OpenWeather data. The interface adapts its background theme to the current weather and local day or night conditions.
 
+**Live Demo:** [Weather App](https://weather-app-nine-steel-40.vercel.app/)
+
 ## Features
 
 - Current weather conditions and a five-day forecast
